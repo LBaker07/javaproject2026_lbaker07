@@ -12,7 +12,7 @@ public class Zombie extends Walker implements StepListener {
 
     private BodyImage currentImage;
 
-    private float speed = 0.05f; // manual horizontal movement per step
+    private float speed = 0.05f;
     private boolean movingRight = true;
 
     private UserView view;
@@ -21,25 +21,23 @@ public class Zombie extends Walker implements StepListener {
         super(world);
         this.view = view;
 
-        // Physics fixture for platforms only
         new SolidFixture(this, ZOMBIE_SHAPE);
 
-        setGravityScale(1); // affected by gravity
+        setGravityScale(1);
         setLinearVelocity(new Vec2(0, 0));
 
         setPosition(new Vec2(startX, startY));
         currentImage = zombieRight;
         addImage(currentImage);
 
-        // Step listener for movement
         world.addStepListener(this);
 
-        // Collision with walls to reverse direction
+        //Reverses direction when hits wall
         addCollisionListener(e -> {
             if (e.getOtherBody() instanceof StaticBody) {
                 reverseDirection();
             }
-            // Kill knight on contact
+
             if (e.getOtherBody() instanceof Knight) {
                 ((Knight) e.getOtherBody()).loseLife(view);
             }
@@ -50,7 +48,7 @@ public class Zombie extends Walker implements StepListener {
     public void preStep(StepEvent e) {
         Vec2 pos = getPosition();
 
-        // Manual horizontal movement
+        //ensures corrrect movement animation
         if (movingRight) {
             setPosition(new Vec2(pos.x + speed, pos.y));
             switchImage(zombieRight);
@@ -58,14 +56,10 @@ public class Zombie extends Walker implements StepListener {
             setPosition(new Vec2(pos.x - speed, pos.y));
             switchImage(zombieLeft);
         }
-
-        // Optional: prevent falling through platforms
-        // Could implement platform edge detection here
     }
 
     @Override
     public void postStep(StepEvent e) {
-        // Not needed
     }
 
     private void reverseDirection() {
