@@ -11,7 +11,7 @@ public class Knight extends Walker {
             new PolygonShape(0.98f,-1.99f, -0.99f,-1.97f, -1.01f,2.01f, 0.97f,2.0f, 0.98f,-1.98f);
 
     private static final Shape CROUCH_SHAPE =
-            new PolygonShape(-1.01f, -2.02f, 0.98f, -2.02f, 1.08f, 0.13f, 0.68f, 1.1f, 0.94f, 1.98f, -1.03f, -0.5f);
+            new PolygonShape(0.53f,-1.94f, 1.15f,-0.3f, 0.61f,2.01f, -0.79f,1.98f, -1.02f,-0.5f, -0.32f,-1.96f);
 
     //Knight Images
     private final BodyImage idleRight = new BodyImage("data/knight_idle.png", 4);

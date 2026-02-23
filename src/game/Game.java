@@ -115,9 +115,6 @@ public class Game {
         frame.pack();
         frame.setVisible(true);
 
-        // Optional: Debug view
-        //new DebugViewer(world, 700, 700);
-
         //Start
         world.start();
     }
