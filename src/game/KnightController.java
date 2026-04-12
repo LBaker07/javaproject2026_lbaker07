@@ -19,7 +19,7 @@ public class KnightController implements KeyListener, MouseListener {
 
         switch (code) {
             case KeyEvent.VK_A -> knight.startWalking(-5.5f);
-            case KeyEvent.VK_D -> knight.startWalking(55.5f);
+            case KeyEvent.VK_D -> knight.startWalking(5.5f);
             case KeyEvent.VK_W -> {
                 if (knight.getLinearVelocity().y == 0) {
                     knight.jump(11);
