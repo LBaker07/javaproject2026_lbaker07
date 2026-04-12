@@ -6,17 +6,24 @@ import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+
 
 public class GameMenu extends JPanel {
 
     private Image backgroundImage;
     private JFrame frame;
+    private Clip menuMusic;
 
     public GameMenu() {
         try {
             backgroundImage = ImageIO.read(new File("data/menu_background.png"));
         } catch (IOException ignored) {
         }
+
+        playMusic();
 
         int imgWidth = backgroundImage.getWidth(null);
         int imgHeight = backgroundImage.getHeight(null);
@@ -31,8 +38,11 @@ public class GameMenu extends JPanel {
         exitButton.setBounds(imgWidth / 2 - 60, (int)(imgHeight * 0.68), 120, 60);
 
         startButton.addActionListener(e -> {
-            frame.dispose(); // Close menu
-            new Game();      // Launch game
+            if (menuMusic != null && menuMusic.isRunning()) {
+                menuMusic.stop();
+            }
+            frame.dispose();
+            new Game();
         });
 
         exitButton.addActionListener(e -> System.exit(0));
@@ -40,8 +50,7 @@ public class GameMenu extends JPanel {
         this.add(startButton);
         this.add(exitButton);
 
-        // 6. Frame Setup
-        frame = new JFrame("Chivalry's Strive - Menu");
+        frame = new JFrame("Chivalry's Strive");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.add(this);
         frame.pack();
@@ -59,6 +68,21 @@ public class GameMenu extends JPanel {
         btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         return btn;
     }
+
+    private void playMusic() {
+        try {
+            AudioInputStream audio = AudioSystem.getAudioInputStream(
+                    new File("data/menu_theme.wav"));
+
+            menuMusic = AudioSystem.getClip();
+            menuMusic.open(audio);
+            menuMusic.loop(Clip.LOOP_CONTINUOUSLY);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 
     @Override
     protected void paintComponent(Graphics g) {

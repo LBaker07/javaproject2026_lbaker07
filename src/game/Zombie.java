@@ -16,10 +16,14 @@ public class Zombie extends Walker implements StepListener {
     private boolean movingRight = true;
 
     private UserView view;
+    private Game game;
 
-    public Zombie(World world, UserView view, float startX, float startY) {
+    private int lives = 1;
+
+    public Zombie(World world, UserView view, Game game, float startX, float startY) {
         super(world);
         this.view = view;
+        this.game = game;
 
         new SolidFixture(this, ZOMBIE_SHAPE);
 
@@ -32,23 +36,29 @@ public class Zombie extends Walker implements StepListener {
 
         world.addStepListener(this);
 
-        //Reverses direction when hits wall
         addCollisionListener(e -> {
             if (e.getOtherBody() instanceof StaticBody) {
                 reverseDirection();
             }
 
             if (e.getOtherBody() instanceof Knight) {
-                ((Knight) e.getOtherBody()).loseLife(view);
+                ((Knight) e.getOtherBody()).loseLife();
             }
         });
+    }
+
+    public void takeDamage() {
+        lives--;
+        if (lives <= 0) {
+            destroy();
+            game.addScore(1000);
+        }
     }
 
     @Override
     public void preStep(StepEvent e) {
         Vec2 pos = getPosition();
 
-        //ensures corrrect movement animation
         if (movingRight) {
             setPosition(new Vec2(pos.x + speed, pos.y));
             switchImage(zombieRight);
