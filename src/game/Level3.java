@@ -79,7 +79,6 @@ public class Level3 {
                                     new BoxShape(tileSize / 2, tileSize / 2));
 
                             death.setPosition(new Vec2(x, y));
-                            death.setName("death");
 
                             death.addCollisionListener(e -> {
                                 if (e.getOtherBody() instanceof Knight) {
